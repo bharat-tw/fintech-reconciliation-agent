@@ -1,0 +1,4 @@
+txn_id,amount,currency,created_at,status,description
+txn_1001,1250.00,USD,2026-12-31T10:00:00Z,succeeded,settlement for order 1001
+stripe_txn1002,499.99,USD,2026-12-31T10:05:00+00:00,succeeded,duplicate retry
+txn_1003,800.00,INR,2026-12-31T10:10:00Z,failed,missing ledger case

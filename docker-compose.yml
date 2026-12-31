@@ -1,0 +1,12 @@
+services:
+  reconciliation:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RECONCILIATION_PROVIDER: mock
+    volumes:
+      - ./data:/app/data:ro
+      - ./out:/app/out
+    command:
+      - --gateway=/app/data/sample_gateway.csv
+      - --ledger=/app/data/sample_ledger.csv

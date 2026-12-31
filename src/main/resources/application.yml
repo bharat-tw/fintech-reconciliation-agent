@@ -1,0 +1,23 @@
+reconciliation:
+  amount-tolerance-minor: 1
+  timestamp-tolerance-minutes: 30
+  confidence-threshold: 0.7
+  max-retries: 2
+  token-budget: 200000
+  provider: mock
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-sonnet-4-20250514
+  sqlite-path: out/checkpoints.db
+  out-dir: out
+
+spring:
+  main:
+    web-application-type: servlet
+  datasource:
+    url: jdbc:sqlite:out/checkpoints.db
+    driver-class-name: org.sqlite.JDBC
+
+logging:
+  pattern:
+    console: "%d{ISO8601} %-5level %logger{36} - %msg%n"
