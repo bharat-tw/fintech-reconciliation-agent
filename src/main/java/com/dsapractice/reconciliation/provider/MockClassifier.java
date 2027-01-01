@@ -12,7 +12,7 @@ import java.time.Duration;
 import java.util.List;
 
 @Component
-@ConditionalOnProperty(name = "reconciliation.provider", havingValue = "mock", matchIfMissing = true)
+@ConditionalOnProperty(name = "reconciliation.provider", havingValue = "mock")
 public class MockClassifier implements DiscrepancyClassifier {
     @Override
     public ClassificationResult classify(GatewayRecord gateway, LedgerRecord ledger) {

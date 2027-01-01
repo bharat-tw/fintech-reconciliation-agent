@@ -9,14 +9,13 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TransactionMatcherTest {
     @Test
     void findsExactMatch() {
         ReconciliationProperties properties = new ReconciliationProperties(
                 1, 30, 0.7, 2, 200000, "mock",
-                new ReconciliationProperties.Anthropic("", "test"),
+                new ReconciliationProperties.Anthropic("", "test", ""),
                 "out/test.db", "out");
         TransactionMatcher matcher = new TransactionMatcher(properties);
         GatewayRecord gateway = new GatewayRecord("1001", 125000, "USD",

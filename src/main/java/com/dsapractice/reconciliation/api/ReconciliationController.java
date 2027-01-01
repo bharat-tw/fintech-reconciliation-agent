@@ -2,6 +2,7 @@ package com.dsapractice.reconciliation.api;
 
 import com.dsapractice.reconciliation.config.ReconciliationProperties;
 import com.dsapractice.reconciliation.core.DiscrepancyClassifier;
+import com.dsapractice.reconciliation.core.TransactionMatcher;
 import com.dsapractice.reconciliation.model.Classification;
 import com.dsapractice.reconciliation.model.ClassificationResult;
 import com.dsapractice.reconciliation.model.GatewayRecord;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @RestController
@@ -21,15 +23,24 @@ import java.util.Set;
 public class ReconciliationController {
     private final DiscrepancyClassifier classifier;
     private final ReconciliationProperties properties;
+    private final TransactionMatcher matcher;
 
     public ReconciliationController(DiscrepancyClassifier classifier,
-                                    ReconciliationProperties properties) {
+                                    ReconciliationProperties properties,
+                                    TransactionMatcher matcher) {
         this.classifier = classifier;
         this.properties = properties;
+        this.matcher = matcher;
     }
 
     @PostMapping("/classify")
     public ClassificationResult classify(@Valid @RequestBody ClassificationRequest request) {
+        if (request.ledger() != null
+                && matcher.findMatch(request.gateway(), List.of(request.ledger())).exact() != null) {
+            return new ClassificationResult(Classification.MATCHED, 1.0,
+                    "Exact canonical transaction ID, amount, and currency match.",
+                    List.of(request.gateway().txnId(), request.ledger().ledgerId()), 0, 0);
+        }
         ClassificationResult result = classifier.classify(request.gateway(), request.ledger());
         Set<String> validEvidence = new HashSet<>();
         validEvidence.add(request.gateway().txnId());

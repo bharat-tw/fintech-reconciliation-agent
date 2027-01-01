@@ -3,7 +3,8 @@ services:
     build: .
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      RECONCILIATION_PROVIDER: mock
+      ANTHROPIC_WORKSPACE_ID: ${ANTHROPIC_WORKSPACE_ID:-}
+      RECONCILIATION_PROVIDER: ${RECONCILIATION_PROVIDER:-anthropic}
     volumes:
       - ./data:/app/data:ro
       - ./out:/app/out

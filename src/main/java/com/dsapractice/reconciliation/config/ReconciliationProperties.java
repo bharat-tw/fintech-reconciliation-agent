@@ -14,5 +14,5 @@ public record ReconciliationProperties(
         String sqlitePath,
         String outDir
 ) {
-    public record Anthropic(String apiKey, String model) {}
+    public record Anthropic(String apiKey, String model, String workspaceId) {}
 }

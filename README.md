@@ -50,12 +50,20 @@ docker compose up --build
 
 ## Anthropic API
 
-The default provider is `mock`, so no API key is needed for the POC. For the direct Anthropic API:
+The default provider is Anthropic. Set an API key before making model-backed classifications:
 
 ```bash
-export ANTHROPIC_API_KEY=...
-export RECONCILIATION_PROVIDER=anthropic
+export ANTHROPIC_API_KEY='your-rotated-key'
+export ANTHROPIC_WORKSPACE_ID='your-workspace-id'
 make run
+```
+
+For an API key that is not scoped to a workspace, `ANTHROPIC_WORKSPACE_ID` is required. Workspace-scoped keys can leave it unset.
+
+To run offline with the deterministic mock classifier, explicitly set:
+
+```bash
+RECONCILIATION_PROVIDER=mock make run
 ```
 
 Claude Code credentials are for the Claude Code CLI; this POC requires an Anthropic API key or a Bedrock/Vertex-backed provider.

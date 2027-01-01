@@ -4,10 +4,11 @@ reconciliation:
   confidence-threshold: 0.7
   max-retries: 2
   token-budget: 200000
-  provider: mock
+  provider: ${RECONCILIATION_PROVIDER:anthropic}
   anthropic:
     api-key: ${ANTHROPIC_API_KEY:}
-    model: claude-sonnet-4-20250514
+    workspace-id: ${ANTHROPIC_WORKSPACE_ID:}
+    model: claude-haiku-5-5
   sqlite-path: out/checkpoints.db
   out-dir: out
 
